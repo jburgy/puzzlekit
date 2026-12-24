@@ -23,11 +23,9 @@ exclude_patterns = ["_build"]
 
 html_theme = "furo"
 html_static_path = ["_static"]
-html_extra_path = [
-    "_extra",
-    "simple",
-    "packages",
-]  # package index directories and llms.txt must land at the site root
+# llms.txt must land at the site root; the workflows copy the package index
+# (docs/simple, docs/packages) there after the build, as it may not exist yet.
+html_extra_path = ["_extra"]
 html_title = "puzzlekit"
 html_baseurl = "https://bur.gy/puzzlekit/"
 
