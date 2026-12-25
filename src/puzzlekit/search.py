@@ -76,8 +76,8 @@ def _flat[S](
     seen: set[Hashable] | None = None if key is None else set()
 
     def push(state: S, cost: int) -> None:
-        if seen is not None:
-            k = key(state)  # type: ignore[misc]
+        if key is not None and seen is not None:
+            k = key(state)
             if k in seen:
                 return
             seen.add(k)

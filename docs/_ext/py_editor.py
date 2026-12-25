@@ -14,7 +14,7 @@ import html
 import json
 import shutil
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from docutils import nodes
 from sphinx.application import Sphinx
@@ -48,7 +48,7 @@ class PyEditorDirective(SphinxDirective):
         of ``../`` segments.
         """
         up = "../" * self.env.docname.count("/")
-        modules = self.env.pyscript_modules  # type: ignore[attr-defined]
+        modules = cast("Any", self.env).pyscript_modules
         return {"files": {f"{up}_static/{STATIC_SUBDIR}/{name}": f"./{name}" for name in modules}}
 
 
@@ -72,7 +72,7 @@ def _stage_sources(app: Sphinx) -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, destination)
         names.append(name)
-    app.env.pyscript_modules = names  # type: ignore[attr-defined]
+    cast("Any", app.env).pyscript_modules = names
 
 
 def setup(app: Sphinx) -> dict[str, Any]:
