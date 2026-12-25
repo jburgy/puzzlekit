@@ -16,16 +16,16 @@ class Vec(NamedTuple):
     row: int
     col: int
 
-    def __add__(self, other: tuple[int, int]) -> Vec:  # type: ignore[override]
+    def __add__(self, other: tuple[int, int]) -> Vec:  # type: ignore[override]  # ty: ignore[incompatible-method-override]
         return Vec(self.row + other[0], self.col + other[1])
 
     def __sub__(self, other: tuple[int, int]) -> Vec:
         return Vec(self.row - other[0], self.col - other[1])
 
-    def __mul__(self, k: int) -> Vec:  # type: ignore[override]
+    def __mul__(self, k: int) -> Vec:  # type: ignore[override]  # ty: ignore[incompatible-method-override]
         return Vec(self.row * k, self.col * k)
 
-    __rmul__ = __mul__
+    __rmul__ = __mul__  # ty: ignore[incompatible-method-override]
 
     def __neg__(self) -> Vec:
         return Vec(-self.row, -self.col)

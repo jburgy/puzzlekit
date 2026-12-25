@@ -7,6 +7,7 @@ import random
 import pytest
 
 from puzzlekit import Vec, backtrack, dijkstra, explore
+from puzzlekit.search import Order
 from puzzlekit.vec import ORTHOGONAL
 
 # --------------------------------------------------------------------------------------
@@ -33,13 +34,13 @@ def graph_succ(node: str) -> list[tuple[str, int]]:
 def test_order_has_no_default() -> None:
     """The whole point: you cannot get a frontier without saying which one."""
     with pytest.raises(TypeError):
-        explore(["A"], graph_succ)  # type: ignore[call-arg]
+        explore(["A"], graph_succ)  # type: ignore[call-arg]  # ty: ignore[missing-argument]
 
 
 def test_bad_order_raises_before_the_first_yield() -> None:
     """Eager validation - a generator would hide the mistake until iteration."""
     with pytest.raises(ValueError, match="order must be one of"):
-        explore(["A"], graph_succ, order="bfs")  # type: ignore[arg-type]
+        explore(["A"], graph_succ, order="bfs")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 
 
 def test_priority_rejects_key_none() -> None:
@@ -55,7 +56,7 @@ def test_priority_rejects_key_none() -> None:
 State = tuple[Vec, int]
 
 
-def escape(grid: list[list[int]], order: str) -> int:
+def escape(grid: list[list[int]], order: Order) -> int:
     height, width = len(grid), len(grid[0])
     goal = Vec(height - 1, width - 1)
 
@@ -71,7 +72,7 @@ def escape(grid: list[list[int]], order: str) -> int:
                 out.append(((q, spent), 1))
         return out
 
-    for (pos, _), cost in explore([(Vec(0, 0), 0)], succ, order=order):  # type: ignore[arg-type]
+    for (pos, _), cost in explore([(Vec(0, 0), 0)], succ, order=order):
         if pos == goal:
             return cost + 1  # the puzzle counts cells, not steps
     return 0

@@ -48,7 +48,7 @@ class PyEditorDirective(SphinxDirective):
         of ``../`` segments.
         """
         up = "../" * self.env.docname.count("/")
-        modules = self.env.pyscript_modules  # type: ignore[attr-defined]
+        modules = self.env.pyscript_modules  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         return {"files": {f"{up}_static/{STATIC_SUBDIR}/{name}": f"./{name}" for name in modules}}
 
 
@@ -72,7 +72,7 @@ def _stage_sources(app: Sphinx) -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, destination)
         names.append(name)
-    app.env.pyscript_modules = names  # type: ignore[attr-defined]
+    app.env.pyscript_modules = names  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
 
 
 def setup(app: Sphinx) -> dict[str, Any]:
