@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from typing import Any
 
 import pytest
 
@@ -31,16 +32,20 @@ def graph_succ(node: str) -> list[tuple[str, int]]:
     return GRAPH[node]
 
 
+# Deliberately ill-typed calls: the checker must not see them.
+untyped_explore: Any = explore
+
+
 def test_order_has_no_default() -> None:
     """The whole point: you cannot get a frontier without saying which one."""
     with pytest.raises(TypeError):
-        explore(["A"], graph_succ)  # type: ignore[call-arg]  # ty: ignore[missing-argument]
+        untyped_explore(["A"], graph_succ)
 
 
 def test_bad_order_raises_before_the_first_yield() -> None:
     """Eager validation - a generator would hide the mistake until iteration."""
     with pytest.raises(ValueError, match="order must be one of"):
-        explore(["A"], graph_succ, order="bfs")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+        untyped_explore(["A"], graph_succ, order="bfs")
 
 
 def test_priority_rejects_key_none() -> None:
